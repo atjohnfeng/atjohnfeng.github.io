@@ -93,6 +93,44 @@
 
 			}
 
+	// Scroll reveals.
+		if ('IntersectionObserver' in window
+		&& !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+			var revealTargets = document.querySelectorAll('#main > section, #experience article, .skills-grid > div');
+
+			revealTargets.forEach(function(target) {
+				target.classList.add('reveal');
+			});
+
+			var revealObserver = new IntersectionObserver(function(entries) {
+				entries.forEach(function(entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						revealObserver.unobserve(entry.target);
+					}
+				});
+			}, {
+				rootMargin: '0px 0px -8% 0px',
+				threshold: 0.12
+			});
+
+			var experienceArticles = document.querySelectorAll('#experience article');
+			var skillCards = document.querySelectorAll('.skills-grid > div');
+
+			revealTargets.forEach(function(target) {
+				var delay = 0;
+
+				if (target.matches('#experience article'))
+					delay = Array.prototype.indexOf.call(experienceArticles, target) * 130;
+				else if (target.matches('.skills-grid > div'))
+					delay = Array.prototype.indexOf.call(skillCards, target) * 120;
+
+				target.style.setProperty('--reveal-delay', delay + 'ms');
+				revealObserver.observe(target);
+			});
+		}
+
 	// Main Sections: Two.
 
 		// Lightbox gallery.
