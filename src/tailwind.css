@@ -3,11 +3,14 @@
 @source "../assets/js/site.js";
 
 @theme {
-	--color-paper: #fbfaf7;
-	--color-ink: #172033;
-	--color-muted: #667085;
-	--color-line: #e7eaf0;
-	--color-accent: #a64e2d;
+	--color-paper: #0b1322;
+	--color-surface: #111d31;
+	--color-ink: #e6edf7;
+	--color-muted: #a4b2c7;
+	--color-line: #27374f;
+	--color-accent: #88b4ff;
+	--color-action: #2857bd;
+	--color-action-hover: #214ba5;
 	--font-display: Georgia, "Times New Roman", serif;
 }
 
