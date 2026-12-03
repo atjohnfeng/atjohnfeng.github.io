@@ -14,7 +14,7 @@
 	<body class="cursor-default bg-paper font-sans text-ink antialiased">
 		<a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:shadow-lg" href="#main">Skip to content</a>
 
-		<header class="border-b border-line bg-paper">
+		<header class="sticky top-0 z-40 border-b border-line bg-paper">
 			<div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
 				<a class="font-display text-xl font-semibold tracking-tight text-ink" href="#top">John Feng</a>
 				<nav aria-label="Main navigation" class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted">
@@ -28,18 +28,14 @@
 
 		<main id="main">
 			<div class="mx-auto max-w-6xl px-5 sm:px-8">
-				<section id="top" class="grid scroll-mt-8 items-center gap-10 py-16 sm:py-20 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:py-28" data-reveal>
+				<section id="top" class="grid scroll-mt-44 items-center gap-10 py-16 sm:scroll-mt-20 sm:py-20 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:py-28" data-reveal>
 					<div class="max-w-3xl">
 						<p class="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-accent">Senior Full-Stack Software Engineer</p>
 						<h1 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">Building reliable systems for people and AI.</h1>
 						<p class="mt-7 max-w-2xl text-lg leading-8 text-muted">
 							I’m a full-stack engineer with five years of React/TypeScript and Python/Django experience. Most recently, I helped build Forte, Pareto AI’s human data platform, where vetted experts create and review training data for AI models. I led core platform systems across task reservation, payments, identity verification, onboarding, compliance, and fraud controls, serving more than 200,000 registered users.
 						</p>
-						<div class="mt-8 flex flex-wrap gap-3">
-							<a class="inline-flex w-[7.5rem] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-40 sm:px-5" href="assets/images/John_Feng_Resume.pdf">View résumé</a>
-							<a class="inline-flex w-[7.5rem] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-line bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-40 sm:px-5" href="#experience">Experience</a>
-							<a class="inline-flex w-[7.5rem] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-line bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-40 sm:px-5" href="#projects">Projects</a>
-						</div>
+						<a class="mt-8 inline-flex w-[7.5rem] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-40 sm:px-5" href="assets/images/John_Feng_Resume.pdf">View résumé</a>
 						<div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted">
 							<a class="inline-flex items-center gap-2 transition hover:text-accent" href="https://www.linkedin.com/in/atjohnfeng/" target="_blank" rel="noopener noreferrer"><i class="size-5 shrink-0 text-center leading-5 fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
 							<a class="inline-flex items-center gap-2 transition hover:text-accent" href="https://github.com/atjohnfeng" target="_blank" rel="noopener noreferrer"><i class="size-5 shrink-0 text-center leading-5 fab fa-github" aria-hidden="true"></i> GitHub</a>
@@ -51,7 +47,7 @@
 					</figure>
 				</section>
 
-				<section id="experience" class="scroll-mt-8 border-t border-line py-16 sm:py-20" data-reveal>
+				<section id="experience" class="scroll-mt-44 border-t border-line py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 					<div class="mb-8 max-w-2xl">
 						<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent">Experience</p>
 						<h2 class="font-display text-3xl tracking-tight sm:text-4xl">Work built around real-world impact.</h2>
@@ -100,7 +96,7 @@
 					</div>
 				</section>
 
-				<section id="projects" class="scroll-mt-8 border-t border-line py-16 sm:py-20" data-reveal>
+				<section id="projects" class="scroll-mt-44 border-t border-line py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 					<div class="mb-8 max-w-2xl">
 						<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent">Projects</p>
 						<h2 class="font-display text-3xl tracking-tight sm:text-4xl">A few things I’ve built.</h2>
@@ -123,7 +119,7 @@
 								<span class="mt-2 block font-display text-2xl text-ink">Earlier projects</span>
 								<span class="mt-2 block text-sm text-muted">Projects from my coding bootcamp, where I was learning and experimenting with web development.</span>
 							</span>
-							<span class="shrink-0 rounded-full bg-paper p-3 text-xl text-ink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+							<span class="flex size-10 shrink-0 items-center justify-center text-lg text-ink" aria-hidden="true"><span class="transition-transform group-open:rotate-45">+</span></span>
 						</summary>
 						<div class="grid gap-5 border-t border-line bg-paper/60 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-3" data-reveal-group>
 							<article class="overflow-hidden rounded-2xl border border-line bg-white" data-reveal>
@@ -166,7 +162,7 @@
 					</details>
 				</section>
 
-				<section id="skills" class="scroll-mt-8 border-t border-line py-16 sm:py-20" data-reveal>
+				<section id="skills" class="scroll-mt-44 border-t border-line py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 					<div class="mb-8 max-w-2xl">
 						<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent">Skills &amp; Technologies</p>
 						<h2 class="font-display text-3xl tracking-tight sm:text-4xl">Tools I use to solve problems.</h2>
@@ -231,7 +227,7 @@
 					</div>
 				</section>
 
-				<section id="contact" class="scroll-mt-8 border-t border-line py-16 sm:py-20" data-reveal>
+				<section id="contact" class="scroll-mt-44 border-t border-line py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 					<div class="rounded-3xl bg-ink p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-10">
 						<div>
 							<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-200">Contact</p>
