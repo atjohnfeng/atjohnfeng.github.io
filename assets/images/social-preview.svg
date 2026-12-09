@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+	<defs>
+		<radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 345 -365 0 980 310)" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#2857bd" stop-opacity=".42"/>
+			<stop offset="1" stop-color="#0b1322" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="ring" x1="818" y1="226" x2="1054" y2="445" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#88b4ff" stop-opacity=".78"/>
+			<stop offset="1" stop-color="#2857bd" stop-opacity=".18"/>
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="630" fill="#0b1322"/>
+	<rect width="1200" height="630" fill="url(#glow)"/>
+	<rect x="36" y="36" width="1128" height="558" rx="30" stroke="#27374f" stroke-width="2"/>
+
+	<circle cx="112" cy="119" r="6" fill="#88b4ff"/>
+	<text x="132" y="126" fill="#a4b2c7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">PORTFOLIO</text>
+
+	<text x="94" y="267" fill="#e6edf7" font-family="Georgia, 'Times New Roman', serif" font-size="76" letter-spacing="-2">John Feng</text>
+	<text x="98" y="326" fill="#88b4ff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600">Senior Full-Stack Software Engineer</text>
+	<rect x="98" y="365" width="64" height="4" rx="2" fill="#88b4ff"/>
+	<text x="98" y="425" fill="#e6edf7" font-family="Arial, Helvetica, sans-serif" font-size="27">Building reliable systems for</text>
+	<text x="98" y="464" fill="#e6edf7" font-family="Arial, Helvetica, sans-serif" font-size="27">people and AI.</text>
+	<text x="98" y="536" fill="#a4b2c7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="2">REACT  /  TYPESCRIPT  /  PYTHON</text>
+
+	<circle cx="938" cy="328" r="170" fill="#111d31" fill-opacity=".72" stroke="#27374f" stroke-width="2"/>
+	<circle cx="938" cy="328" r="128" stroke="url(#ring)" stroke-width="2"/>
+	<circle cx="938" cy="328" r="84" stroke="#3b5f8f" stroke-opacity=".72" stroke-width="2"/>
+	<path d="M938 244v-73M1011 286l65-38M1011 370l65 38M865 370l-65 38M865 286l-65-38" stroke="#5279ad" stroke-opacity=".72" stroke-width="2"/>
+	<circle cx="938" cy="328" r="50" fill="#2857bd"/>
+	<circle cx="938" cy="328" r="39" fill="#326bd2"/>
+	<text x="938" y="337" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="2">AI</text>
+
+	<circle cx="938" cy="171" r="11" fill="#88b4ff"/>
+	<circle cx="1076" cy="248" r="11" fill="#88b4ff"/>
+	<circle cx="1076" cy="408" r="11" fill="#88b4ff"/>
+	<circle cx="800" cy="408" r="11" fill="#88b4ff"/>
+	<circle cx="800" cy="248" r="11" fill="#88b4ff"/>
+	<circle cx="938" cy="171" r="4" fill="#0b1322"/>
+	<circle cx="1076" cy="248" r="4" fill="#0b1322"/>
+	<circle cx="1076" cy="408" r="4" fill="#0b1322"/>
+	<circle cx="800" cy="408" r="4" fill="#0b1322"/>
+	<circle cx="800" cy="248" r="4" fill="#0b1322"/>
+</svg>
