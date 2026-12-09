@@ -23,6 +23,66 @@
 	line-height: 1;
 }
 
+.experience-flow {
+	position: relative;
+	padding-left: 3rem;
+}
+
+.experience-flow::before {
+	position: absolute;
+	top: 2rem;
+	bottom: 2rem;
+	left: 0.75rem;
+	width: 1px;
+	background: linear-gradient(
+		180deg,
+		transparent,
+		var(--color-line) 6%,
+		var(--color-accent) 50%,
+		var(--color-line) 94%,
+		transparent
+	);
+	content: "";
+}
+
+.experience-card {
+	position: relative;
+	background-color: var(--color-surface);
+	background-image: linear-gradient(135deg, rgb(136 180 255 / 0.07), transparent 45%);
+	transition:
+		border-color 200ms ease,
+		box-shadow 200ms ease;
+}
+
+.experience-card::before {
+	position: absolute;
+	top: 2rem;
+	left: -2.6875rem;
+	z-index: 1;
+	width: 0.875rem;
+	height: 0.875rem;
+	border: 2px solid var(--color-accent);
+	border-radius: 50%;
+	background: var(--color-paper);
+	box-shadow: 0 0 0 5px var(--color-paper);
+	content: "";
+}
+
+.experience-card::after {
+	position: absolute;
+	top: 2.4375rem;
+	left: -1.8125rem;
+	width: 1.8125rem;
+	height: 1px;
+	background: var(--color-line);
+	content: "";
+}
+
+.experience-card:hover {
+	border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+	box-shadow: 0 16px 36px rgb(0 0 0 / 0.2);
+}
+
 .motion-ready [data-reveal] {
 	opacity: 0;
 	transform: translateY(1.5rem);
@@ -44,6 +104,10 @@
 	.motion-ready [data-reveal] {
 		opacity: 1;
 		transform: none;
+		transition: none;
+	}
+
+	.experience-card {
 		transition: none;
 	}
 }

@@ -68,46 +68,91 @@
 						<p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent">Experience</p>
 						<h2 class="font-display text-3xl tracking-tight sm:text-4xl">Work built around real-world impact.</h2>
 					</div>
-					<div class="grid gap-4" data-reveal-group>
-						<article class="rounded-3xl border border-line bg-surface p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
-							<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-								<div>
-									<h3 class="font-display text-2xl">Pareto ABC</h3>
-									<p class="mt-1 font-semibold text-muted">Senior Software Engineer · Contract</p>
+					<div class="experience-flow grid gap-6" data-reveal-group>
+						<article class="experience-card rounded-3xl border border-line p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
+							<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+								<div class="flex items-center gap-4">
+									<span class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">
+										<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3 1.12 0 2.18-.1 3.13-.28M20 11v3"/><path d="m16 18 2 2 4-4"/></svg>
+									</span>
+									<div>
+										<h3 class="font-display text-2xl">Pareto ABC</h3>
+										<p class="mt-1 font-semibold text-muted">Senior Software Engineer · Contract</p>
+									</div>
 								</div>
-								<p class="text-sm font-medium text-muted sm:pt-2"><time datetime="2026-10">October 2026</time> – Present</p>
+								<p class="w-fit rounded-full border border-line bg-paper/70 px-3 py-1.5 text-xs font-semibold text-muted"><time datetime="2026-10">October 2026</time> – Present</p>
 							</div>
-							<p class="mt-5 max-w-4xl leading-7 text-muted">Supporting data preservation and assisting with technology-related wind-down tasks.</p>
+							<ul class="mt-6 max-w-4xl list-disc space-y-2 border-l border-line pl-6 leading-7 text-muted marker:text-accent sm:ml-6">
+								<li>Execute data preservation, archival, and wind-down workflows for 200k+ user accounts across production PostgreSQL databases and AWS/GCP storage.</li>
+								<li>Audit and remediate security vulnerabilities in Python and React/TypeScript dependencies while hardening production access and platform security.</li>
+								<li>Lead cross-system technical handoffs, compliance documentation, and infrastructure consolidation across AWS/GCP resources and third-party integrations, including Persona and Tipalti.</li>
+							</ul>
 						</article>
-						<article class="rounded-3xl border border-line bg-surface p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
-							<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-								<div>
-									<h3 class="font-display text-2xl">Pareto AI</h3>
-									<p class="mt-1 font-semibold text-muted">Senior Software Engineer</p>
-								</div>
-								<p class="text-sm font-medium text-muted sm:pt-2"><time datetime="2022-01">January 2022</time> – <time datetime="2026-10">October 2026</time></p>
+						<article class="experience-card rounded-3xl border border-line p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
+							<div class="flex items-center gap-4">
+								<span class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">
+									<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="m10 10-4-3M14 10l4-3m-8 9-4 3m8-3 4 3"/></svg>
+								</span>
+								<h3 class="font-display text-2xl">Pareto AI</h3>
 							</div>
-							<p class="mt-5 max-w-4xl leading-7 text-muted">Led core product systems across task reservation, onboarding, payments, compliance, and fraud prevention. Resolved production performance issues, modernized the frontend stack, and built AI-assisted engineering and quality workflows. Provided technical leadership across a team of 8+ engineers and technical project managers.</p>
+							<div class="mt-6 border-l border-line pl-5 sm:ml-6 sm:pl-6">
+								<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+									<h4 class="font-semibold text-muted">Engineering Manager</h4>
+									<p class="w-fit rounded-full border border-line bg-paper/70 px-3 py-1.5 text-xs font-semibold text-muted"><time datetime="2026-04">April 2026</time> – <time datetime="2026-10">October 2026</time></p>
+								</div>
+								<ul class="mt-4 max-w-4xl list-disc space-y-2 pl-5 leading-7 text-muted marker:text-accent">
+									<li>Led platform engineering across 8+ engineers and TPMs, partnering with Product, Design, and Operations to ship RLHF and data-quality workflows for frontier AI labs.</li>
+									<li>Spearheaded AI-assisted engineering workflows using MCP integrations, Claude Code, and automated QA to accelerate feature delivery, code review, and reviewer data-quality pipelines.</li>
+									<li>Established regular 1:1s, architectural reviews, and sprint rituals to strengthen team morale and release reliability while reducing production regressions.</li>
+									<li>Led the migration of payee data, payments, and tax forms to a new provider, adding real-time webhooks, embedded payee setup, and in-app payment history.</li>
+								</ul>
+							</div>
+							<div class="mt-6 border-l border-line pl-5 pt-1 sm:ml-6 sm:pl-6">
+								<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+									<h4 class="font-semibold text-muted">Senior Software Engineer</h4>
+									<p class="w-fit rounded-full border border-line bg-paper/70 px-3 py-1.5 text-xs font-semibold text-muted"><time datetime="2022-01">January 2022</time> – <time datetime="2026-04">April 2026</time></p>
+								</div>
+								<ul class="mt-4 max-w-4xl list-disc space-y-2 pl-5 leading-7 text-muted marker:text-accent">
+									<li>Developed the end-to-end task reservation system, powering 2.3M+ production reservations with transaction-safe locking and worker limits.</li>
+									<li>Cut API latency and eliminated timeouts through Django Silk N+1 fixes, admin optimizations, chunked exports, and exception/Celery alerting.</li>
+									<li>Built automated compliance and fraud controls, including data-retention policies, background-check consent flows, and VPN/device-sharing detection to replace manual reviews with real-time flagging.</li>
+									<li>Drove the migration from a legacy SCSS library to React Aria and Tailwind CSS across major views, improving accessibility and UI consistency while reducing technical debt.</li>
+									<li>Architected a multi-step onboarding pipeline for a 200k+ user platform, automating identity verification, payment, and tax setup through provider webhooks.</li>
+								</ul>
+							</div>
 						</article>
-						<article class="rounded-3xl border border-line bg-surface p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
-							<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-								<div>
-									<h3 class="font-display text-2xl">CHH Law, P.C.</h3>
-									<p class="mt-1 font-semibold text-muted">Case Manager / Litigation Specialist</p>
+						<article class="experience-card rounded-3xl border border-line p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
+							<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+								<div class="flex items-center gap-4">
+									<span class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">
+										<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 8h14M7 8l-3 6h6L7 8Zm10 0-3 6h6l-3-6ZM8 20h8"/></svg>
+									</span>
+									<div>
+										<h3 class="font-display text-2xl">CHH Law, P.C.</h3>
+										<p class="mt-1 font-semibold text-muted">Case Manager</p>
+									</div>
 								</div>
-								<p class="text-sm font-medium text-muted sm:pt-2"><time datetime="2016-09">September 2016</time> – <time datetime="2021-07">July 2021</time></p>
+								<p class="w-fit rounded-full border border-line bg-paper/70 px-3 py-1.5 text-xs font-semibold text-muted"><time datetime="2016-09">September 2016</time> – <time datetime="2021-07">July 2021</time></p>
 							</div>
-							<p class="mt-5 max-w-4xl leading-7 text-muted">Managed more than 1,000 cases across civil litigation, personal injury, family, business, and criminal law. Ran 300+ personal injury cases through settlement, resolved 95%+ without litigation, and mentored legal assistants.</p>
+							<ul class="mt-6 max-w-4xl list-disc space-y-2 border-l border-line pl-6 leading-7 text-muted marker:text-accent sm:ml-6">
+								<li>Managed 1,000+ cases across civil litigation, personal injury, family, business, and criminal law, drafting discovery and motions under attorney supervision.</li>
+								<li>Coordinated 300+ personal injury cases from intake through settlement negotiations, resolving 95%+ without litigation.</li>
+							</ul>
 						</article>
-						<article class="rounded-3xl border border-line bg-surface p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
-							<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-								<div>
-									<h3 class="font-display text-2xl">U.S. Census Bureau</h3>
-									<p class="mt-1 font-semibold text-muted">Enumerator · Contract</p>
+						<article class="experience-card rounded-3xl border border-line p-6 shadow-sm shadow-black/20 sm:p-8" data-reveal>
+							<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+								<div class="flex items-center gap-4">
+									<span class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">
+										<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6m-6 4h6"/><circle cx="12" cy="18" r=".7" fill="currentColor" stroke="none"/></svg>
+									</span>
+									<div>
+										<h3 class="font-display text-2xl">U.S. Census Bureau</h3>
+										<p class="mt-1 font-semibold text-muted">Enumerator · Contract</p>
+									</div>
 								</div>
-								<p class="text-sm font-medium text-muted sm:pt-2"><time datetime="2016-04">April 2016</time> – <time datetime="2016-06">June 2016</time></p>
+								<p class="w-fit rounded-full border border-line bg-paper/70 px-3 py-1.5 text-xs font-semibold text-muted"><time datetime="2016-04">April 2016</time> – <time datetime="2016-06">June 2016</time></p>
 							</div>
-							<p class="mt-5 max-w-4xl leading-7 text-muted">Conducted interviews with 100+ households in English and Mandarin to collect census data. Educated families about how the data supports their community, helping address concerns from initially hesitant participants. Protected the confidentiality of collected information by creating a safe and secure environment.</p>
+							<p class="mt-6 max-w-4xl border-l border-line pl-6 leading-7 text-muted sm:ml-6">Conducted interviews with 100+ households in English and Mandarin to collect census data. Educated families about how the data supports their community, helping address concerns from initially hesitant participants. Protected the confidentiality of collected information by creating a safe and secure environment.</p>
 						</article>
 					</div>
 				</section>
