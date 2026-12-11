@@ -1,4 +1,36 @@
 (function() {
+	var themeToggle = document.getElementById('theme-toggle');
+	var themeColor = document.querySelector('meta[name="theme-color"]');
+
+	if (themeToggle) {
+		var themeLabel = themeToggle.querySelector('[data-theme-label]');
+		var sunIcon = themeToggle.querySelector('[data-theme-icon="sun"]');
+		var moonIcon = themeToggle.querySelector('[data-theme-icon="moon"]');
+
+		function updateTheme(theme) {
+			var isLight = theme === 'light';
+			document.documentElement.dataset.theme = theme;
+			themeToggle.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
+			themeLabel.textContent = isLight ? 'Dark' : 'Light';
+			sunIcon.hidden = isLight;
+			moonIcon.hidden = !isLight;
+			themeColor.content = isLight ? '#f5f7fb' : '#0b1322';
+		}
+
+		updateTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+		themeToggle.addEventListener('click', function() {
+			var theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+			updateTheme(theme);
+
+			try {
+				localStorage.setItem('theme', theme);
+			} catch (error) {
+				console.warn('Unable to save the theme preference.', error);
+			}
+		});
+	}
+
 	var targets = document.querySelectorAll('[data-reveal]');
 
 	if (!targets.length
