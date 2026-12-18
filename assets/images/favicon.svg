@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<rect width="64" height="64" rx="14" fill="#172033"/>
+	<rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#88b4ff" stroke-width="2"/>
+	<text x="32" y="43" fill="#f5f7fb" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" text-anchor="middle">JF</text>
+	<circle cx="51" cy="51" r="4" fill="#88b4ff"/>
+</svg>
