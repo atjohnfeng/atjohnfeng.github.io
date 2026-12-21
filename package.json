@@ -1,12 +1,24 @@
 {
   "name": "atjohnfeng.github.io",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tailwindcss -i ./src/tailwind.css -o ./assets/css/site.css --minify",
-    "watch": "tailwindcss -i ./src/tailwind.css -o ./assets/css/site.css --watch"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
   }
 }

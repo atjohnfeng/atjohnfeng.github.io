@@ -1,16 +1,22 @@
 # John Feng — Portfolio
 
-Static portfolio site deployed from the repository root with GitHub Pages.
+React, TypeScript, and Tailwind CSS portfolio built with Vite.
 
-## Build styles
-
-Tailwind CSS is compiled locally and the generated stylesheet is committed for static hosting:
+## Development
 
 ```sh
 npm ci
-npm run build
+npm run dev
 ```
 
-For local development, run `npm run watch` and serve the repository root with a static web server.
+## Build and preview
+
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
+
+The production site is written to `dist/`. The GitHub Pages workflow builds and deploys that directory on pushes to `main`. Configure the repository's Pages source as **GitHub Actions**. The build output can also be deployed to another static host.
 
 The site uses [Font Awesome Free](https://fontawesome.com/) and [Devicon](https://devicon.dev/) icons.

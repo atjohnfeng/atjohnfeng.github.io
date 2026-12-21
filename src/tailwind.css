@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @source "../index.html";
-@source "../assets/js/site.js";
+@source "./**/*.{ts,tsx}";
 
 @theme {
 	--color-paper: #f5f7fb;
