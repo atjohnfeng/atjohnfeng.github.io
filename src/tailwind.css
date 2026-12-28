@@ -28,6 +28,18 @@
 	--color-accent: #88b4ff;
 }
 
+.nav-shell {
+	background-color: color-mix(in srgb, var(--color-paper) 86%, transparent);
+}
+
+.nav-links {
+	scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+	display: none;
+}
+
 .skills-list > li > i {
 	display: grid;
 	width: 1.25rem;

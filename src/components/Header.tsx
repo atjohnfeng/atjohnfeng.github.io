@@ -1,4 +1,12 @@
+import { useEffect, useState } from "react";
 import { useTheme } from "../hooks/useTheme";
+
+const navigationItems = [
+	{ id: "experience", label: "Experience" },
+	{ id: "projects", label: "Projects" },
+	{ id: "skills", label: "Skills" },
+	{ id: "contact", label: "Contact" },
+] as const;
 
 function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
 	return theme === "light"
@@ -18,32 +26,70 @@ function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
 export function Header() {
 	const { theme, toggleTheme } = useTheme();
 	const nextTheme = theme === "light" ? "dark" : "light";
+	const [activeSection, setActiveSection] = useState<string>("top");
+
+	useEffect(() => {
+		if (!("IntersectionObserver" in window)) {
+			return;
+		}
+
+		const sections = navigationItems
+			.map(({ id }) => document.getElementById(id))
+			.filter((section): section is HTMLElement => section !== null);
+		const observer = new IntersectionObserver((entries) => {
+			const visibleSections = entries
+				.filter((entry) => entry.isIntersecting)
+				.sort((first, second) =>
+					Math.abs(first.boundingClientRect.top) - Math.abs(second.boundingClientRect.top));
+			const currentSection = visibleSections[0]?.target.id;
+
+			if (currentSection) {
+				setActiveSection(currentSection);
+			}
+		}, {
+			rootMargin: "-20% 0px -65% 0px",
+			threshold: 0,
+		});
+
+		sections.forEach((section) => observer.observe(section));
+		return () => observer.disconnect();
+	}, []);
 
 	return (
 		<>
 			<a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:shadow-lg" href="#main">
 				Skip to content
 			</a>
-			<header className="sticky top-0 z-40 border-b border-line bg-paper">
-				<div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-					<a className="font-display text-xl font-semibold tracking-tight text-ink" href="#top">John Feng</a>
-					<div className="flex flex-wrap items-center justify-between gap-4">
-						<nav aria-label="Main navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted">
-							<a className="transition hover:text-accent" href="#experience">Experience</a>
-							<a className="transition hover:text-accent" href="#projects">Projects</a>
-							<a className="transition hover:text-accent" href="#skills">Skills</a>
-							<a className="transition hover:text-accent" href="#contact">Contact</a>
-						</nav>
-						<button
-							className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-3 py-2 text-sm font-medium text-muted transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-							type="button"
-							aria-label={`Switch to ${nextTheme} theme`}
-							onClick={toggleTheme}
-						>
-							<ThemeIcon theme={theme} />
-							<span>{nextTheme === "light" ? "Light" : "Dark"}</span>
-						</button>
-					</div>
+			<header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+				<div className="nav-shell mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl border border-line/80 px-4 py-3 shadow-lg shadow-black/5 backdrop-blur-xl transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:rounded-full sm:px-5">
+					<a className="font-display text-lg font-semibold tracking-tight text-ink transition-colors hover:text-accent sm:text-xl" href="#top">
+						John Feng
+					</a>
+					<nav aria-label="Main navigation" className="nav-links col-span-2 row-start-2 flex min-w-0 items-center gap-1 overflow-x-auto border-t border-line/70 pt-2 text-sm font-medium sm:col-span-1 sm:row-auto sm:justify-center sm:overflow-visible sm:border-0 sm:pt-0">
+						{navigationItems.map(({ id, label }) => {
+							const isActive = activeSection === id;
+							return (
+								<a
+									className={`shrink-0 rounded-full px-3 py-2 transition-colors duration-200 hover:bg-surface hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isActive ? "bg-accent/10 text-accent" : "text-muted"}`}
+									href={`#${id}`}
+									aria-current={isActive ? "location" : undefined}
+									key={id}
+									onClick={() => setActiveSection(id)}
+								>
+									{label}
+								</a>
+							);
+						})}
+					</nav>
+					<button
+						className="col-start-2 row-start-1 inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-2 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:col-auto sm:row-auto"
+						type="button"
+						aria-label={`Switch to ${nextTheme} theme`}
+						onClick={toggleTheme}
+					>
+						<ThemeIcon theme={theme} />
+						<span>{nextTheme === "light" ? "Light" : "Dark"}</span>
+					</button>
 				</div>
 			</header>
 		</>
