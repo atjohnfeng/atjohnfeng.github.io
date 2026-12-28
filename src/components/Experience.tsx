@@ -79,7 +79,7 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
 
 export function ExperienceSection() {
 	return (
-		<section id="experience" className="scroll-mt-44 border-t border-line py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
+		<section id="experience" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 			<SectionHeading eyebrow="Experience" title="Work built around real-world impact." />
 			<div className="experience-flow grid gap-6" data-reveal-group>
 				{experience.map((entry) => <ExperienceCard entry={entry} key={entry.company} />)}

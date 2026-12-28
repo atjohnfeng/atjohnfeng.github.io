@@ -61,16 +61,16 @@ export function Header() {
 				Skip to content
 			</a>
 			<header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
-				<div className="glass-panel mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl px-4 py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:rounded-full sm:px-5">
+				<div className="glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl px-4 py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:rounded-full sm:px-5">
 					<a className="font-display text-lg font-semibold tracking-tight text-ink transition-colors hover:text-accent sm:text-xl" href="#top" onClick={() => setActiveSection("top")}>
 						John Feng
 					</a>
-					<nav aria-label="Main navigation" className="nav-links col-span-2 row-start-2 flex min-w-0 items-center gap-0 overflow-x-auto border-t border-line/70 pt-2 text-[13px] font-medium sm:col-span-1 sm:row-auto sm:gap-1 sm:justify-center sm:overflow-visible sm:border-0 sm:pt-0 sm:text-sm">
+					<nav aria-label="Main navigation" className="nav-links col-span-2 row-start-2 flex min-w-0 items-center gap-0 overflow-x-auto border-t border-line/70 pt-2 text-sm font-medium sm:col-span-1 sm:row-auto sm:gap-1 sm:justify-center sm:overflow-visible sm:border-0 sm:pt-0 sm:text-base">
 						{navigationItems.map(({ id, label }) => {
 							const isActive = activeSection === id;
 							return (
 								<a
-									className={`shrink-0 rounded-full px-1 py-2 transition-colors duration-200 hover:bg-surface hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3 ${isActive ? "bg-accent/10 text-accent" : "text-muted"}`}
+									className={`shrink-0 rounded-full px-1 py-2.5 transition-colors duration-200 hover:bg-surface hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3.5 ${isActive ? "bg-accent/10 text-accent" : "text-muted"}`}
 									href={`#${id}`}
 									aria-current={isActive ? "location" : undefined}
 									key={id}
