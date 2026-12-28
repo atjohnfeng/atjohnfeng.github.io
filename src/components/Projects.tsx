@@ -3,7 +3,7 @@ import { SectionHeading } from "./SectionHeading";
 
 export function ProjectCard({ project }: { project: Project }) {
 	return (
-		<article className="overflow-hidden rounded-2xl border border-line bg-surface" data-reveal>
+		<article className="glass-panel overflow-hidden rounded-2xl" data-reveal>
 			<img className="aspect-[16/10] w-full object-cover" src={project.image} alt={project.imageAlt} loading="lazy" />
 			<div className="p-5">
 				<h3 className="font-display text-xl">{project.name}</h3>
@@ -19,9 +19,9 @@ export function ProjectCard({ project }: { project: Project }) {
 
 function InProgressProject() {
 	return (
-		<article className="mb-5 flex flex-col gap-4 rounded-3xl border border-accent/20 bg-accent/5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" data-reveal>
+		<article className="glass-panel mb-5 flex flex-col gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" data-reveal>
 			<div className="flex items-start gap-4">
-				<span className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-accent shadow-sm" aria-hidden="true">
+				<span className="glass-chip mt-1 flex size-11 shrink-0 items-center justify-center rounded-full text-accent" aria-hidden="true">
 					<i className="fas fa-flask" />
 				</span>
 				<div>
@@ -30,7 +30,7 @@ function InProgressProject() {
 					<p className="mt-2 text-sm leading-6 text-muted">I’m working on something new and will share it here when it’s ready.</p>
 				</div>
 			</div>
-			<span className="w-fit rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted">Coming soon</span>
+			<span className="glass-chip w-fit rounded-full px-3 py-1 text-xs font-semibold text-muted">Coming soon</span>
 		</article>
 	);
 }
@@ -40,7 +40,7 @@ export function ProjectsSection() {
 		<section id="projects" className="scroll-mt-44 border-t border-line py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 			<SectionHeading eyebrow="Projects" title="A few things I’ve built." />
 			<InProgressProject />
-			<details className="group overflow-hidden rounded-3xl border border-line bg-surface shadow-sm shadow-black/20">
+			<details className="glass-panel group overflow-hidden rounded-3xl">
 				<summary className="flex cursor-pointer list-none items-center justify-between gap-5 p-6 sm:p-8 [&::-webkit-details-marker]:hidden">
 					<span>
 						<span className="block text-xs font-bold uppercase tracking-[0.18em] text-accent">Historical archive</span>
@@ -51,7 +51,7 @@ export function ProjectsSection() {
 						<span className="transition-transform group-open:rotate-45">+</span>
 					</span>
 				</summary>
-				<div className="grid gap-5 border-t border-line bg-paper/60 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-3" data-reveal-group>
+				<div className="glass-inset grid gap-5 border-t border-line p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-3" data-reveal-group>
 					{projects.map((project) => <ProjectCard key={project.name} project={project} />)}
 				</div>
 			</details>
