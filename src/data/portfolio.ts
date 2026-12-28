@@ -79,7 +79,11 @@ export const experience: ExperienceEntry[] = [
 		roles: [{
 			title: "Enumerator · Contract",
 			dates: { start: "April 2016", startDate: "2016-04", end: "June 2016", endDate: "2016-06" },
-			description: "Conducted interviews with 100+ households in English and Mandarin to collect census data. Educated families about how the data supports their community, helping address concerns from initially hesitant participants. Protected the confidentiality of collected information by creating a safe and secure environment.",
+			highlights: [
+				"Conducted interviews with 100+ households in English and Mandarin to collect census data.",
+				"Educated families about how the data supports their community, helping address concerns from initially hesitant participants.",
+				"Protected the confidentiality of collected information by creating a safe and secure environment.",
+			],
 		}],
 	},
 ];
