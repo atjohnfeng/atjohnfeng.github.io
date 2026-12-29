@@ -1,13 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
 	<defs>
-		<radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 345 -365 0 980 310)" gradientUnits="userSpaceOnUse">
-			<stop stop-color="#2857bd" stop-opacity=".42"/>
-			<stop offset="1" stop-color="#0b1322" stop-opacity="0"/>
+		<linearGradient id="background" x1="53" y1="9" x2="1123" y2="622" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#152a49"/>
+			<stop offset=".55" stop-color="#101c31"/>
+			<stop offset="1" stop-color="#0b1322"/>
+		</linearGradient>
+		<radialGradient id="blue-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 364 -428 0 237 72)" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#6da4ff" stop-opacity=".56"/>
+			<stop offset="1" stop-color="#6da4ff" stop-opacity="0"/>
 		</radialGradient>
+		<radialGradient id="violet-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 330 -394 0 1013 271)" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#a18add" stop-opacity=".4"/>
+			<stop offset="1" stop-color="#a18add" stop-opacity="0"/>
+		</radialGradient>
+		<radialGradient id="cyan-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 232 -360 0 637 622)" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#5ab0c7" stop-opacity=".32"/>
+			<stop offset="1" stop-color="#5ab0c7" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="glass" x1="36" y1="36" x2="1130" y2="590" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#ffffff" stop-opacity=".14"/>
+			<stop offset=".42" stop-color="#88b4ff" stop-opacity=".035"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity=".07"/>
+		</linearGradient>
+		<linearGradient id="glass-highlight" x1="600" y1="36" x2="600" y2="596" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#ffffff" stop-opacity=".26"/>
+			<stop offset=".14" stop-color="#ffffff" stop-opacity=".06"/>
+			<stop offset=".52" stop-color="#ffffff" stop-opacity="0"/>
+		</linearGradient>
+		<linearGradient id="pane" x1="773" y1="151" x2="1118" y2="489" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#ffffff" stop-opacity=".15"/>
+			<stop offset="1" stop-color="#88b4ff" stop-opacity=".045"/>
+		</linearGradient>
 	</defs>
-	<rect width="1200" height="630" fill="#0b1322"/>
-	<rect width="1200" height="630" fill="url(#glow)"/>
-	<rect x="36" y="36" width="1128" height="558" rx="30" stroke="#27374f" stroke-width="2"/>
+	<rect width="1200" height="630" fill="url(#background)"/>
+	<rect width="1200" height="630" fill="url(#blue-glow)"/>
+	<rect width="1200" height="630" fill="url(#violet-glow)"/>
+	<rect width="1200" height="630" fill="url(#cyan-glow)"/>
+	<rect x="36" y="36" width="1128" height="558" rx="34" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".32" stroke-width="2"/>
+	<rect x="38" y="38" width="1124" height="554" rx="32" fill="url(#glass-highlight)"/>
+	<path d="M72 38h360" stroke="#ffffff" stroke-opacity=".32" stroke-linecap="round" stroke-width="2"/>
 
 	<circle cx="112" cy="119" r="6" fill="#88b4ff"/>
 	<text x="132" y="126" fill="#a4b2c7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">PORTFOLIO</text>
@@ -19,22 +50,22 @@
 	<text x="98" y="464" fill="#e6edf7" font-family="Arial, Helvetica, sans-serif" font-size="27">people.</text>
 	<text x="98" y="536" fill="#a4b2c7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="2">REACT  /  TYPESCRIPT  /  PYTHON</text>
 
-	<rect x="770" y="151" width="348" height="338" rx="26" fill="#111d31" fill-opacity=".88" stroke="#27374f" stroke-width="2"/>
-	<path d="M770 207h348" stroke="#27374f" stroke-width="2"/>
+	<rect x="770" y="151" width="348" height="338" rx="26" fill="url(#pane)" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
+	<path d="M770 207h348" stroke="#ffffff" stroke-opacity=".2" stroke-width="2"/>
 	<circle cx="800" cy="180" r="5" fill="#88b4ff"/>
 	<circle cx="819" cy="180" r="5" fill="#5279ad"/>
-	<circle cx="838" cy="180" r="5" fill="#3b5f8f"/>
-	<rect x="797" y="230" width="294" height="228" rx="16" fill="#0b1322" stroke="#27374f" stroke-width="2"/>
+	<circle cx="838" cy="180" r="5" fill="#a18add"/>
+	<rect x="797" y="230" width="294" height="228" rx="16" fill="#081120" fill-opacity=".48" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
 	<rect x="820" y="255" width="75" height="8" rx="4" fill="#88b4ff"/>
 	<rect x="820" y="278" width="126" height="8" rx="4" fill="#5279ad"/>
 	<rect x="953" y="278" width="57" height="8" rx="4" fill="#2857bd"/>
-	<rect x="820" y="314" width="38" height="8" rx="4" fill="#3b5f8f"/>
+	<rect x="820" y="314" width="38" height="8" rx="4" fill="#a18add"/>
 	<rect x="866" y="314" width="150" height="8" rx="4" fill="#a4b2c7" fill-opacity=".72"/>
 	<rect x="820" y="337" width="74" height="8" rx="4" fill="#88b4ff"/>
 	<rect x="902" y="337" width="124" height="8" rx="4" fill="#5279ad"/>
 	<rect x="820" y="373" width="112" height="8" rx="4" fill="#2857bd"/>
 	<rect x="940" y="373" width="86" height="8" rx="4" fill="#a4b2c7" fill-opacity=".72"/>
-	<rect x="820" y="396" width="56" height="8" rx="4" fill="#3b5f8f"/>
+	<rect x="820" y="396" width="56" height="8" rx="4" fill="#a18add"/>
 	<rect x="884" y="396" width="142" height="8" rx="4" fill="#5279ad"/>
 	<rect x="820" y="432" width="90" height="8" rx="4" fill="#88b4ff"/>
 </svg>
