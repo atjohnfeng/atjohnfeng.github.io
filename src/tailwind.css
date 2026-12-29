@@ -12,6 +12,10 @@
 	--color-action: #2857bd;
 	--color-action-hover: #214ba5;
 	--font-display: Georgia, "Times New Roman", serif;
+	--spacing-sm: 0.5rem;
+	--spacing-md: 1rem;
+	--spacing-lg: 1.5rem;
+	--spacing-xl: 2rem;
 }
 
 :root {

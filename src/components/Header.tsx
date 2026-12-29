@@ -57,11 +57,11 @@ export function Header() {
 
 	return (
 		<>
-			<a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:shadow-lg" href="#main">
+			<a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-md focus:py-3 focus:shadow-lg" href="#main">
 				Skip to content
 			</a>
 			<header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
-				<div className="glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl px-4 py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:rounded-full sm:px-5">
+				<div className="glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-sm rounded-2xl px-md py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-lg sm:rounded-full sm:px-5">
 					<a className="font-display text-lg font-semibold tracking-tight text-ink transition-colors hover:text-accent sm:text-xl" href="#top" onClick={() => setActiveSection("top")}>
 						John Feng
 					</a>
@@ -82,7 +82,7 @@ export function Header() {
 						})}
 					</nav>
 					<button
-						className="glass-chip col-start-2 row-start-1 inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:col-auto sm:row-auto"
+						className="glass-chip col-start-2 row-start-1 inline-flex shrink-0 items-center gap-sm rounded-full px-3 py-sm text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:col-auto sm:row-auto"
 						type="button"
 						aria-label={`Switch to ${nextTheme} theme`}
 						onClick={toggleTheme}
