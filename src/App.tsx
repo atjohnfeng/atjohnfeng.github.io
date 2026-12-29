@@ -14,7 +14,7 @@ export function App() {
 		<>
 			<Header />
 			<main id="main">
-				<div className="mx-auto max-w-6xl px-5 sm:px-xl">
+				<div className="mx-auto max-w-6xl px-5 sm:px-[var(--space-xl)]">
 					<Hero />
 					<ExperienceSection />
 					<ProjectsSection />

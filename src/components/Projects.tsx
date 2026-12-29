@@ -19,8 +19,8 @@ export function ProjectCard({ project }: { project: Project }) {
 
 function InProgressProject() {
 	return (
-		<article className="glass-panel mb-5 flex flex-col gap-md rounded-3xl p-lg sm:flex-row sm:items-center sm:justify-between sm:p-xl" data-reveal>
-			<div className="flex items-start gap-md">
+		<article className="glass-panel mb-5 flex flex-col gap-[var(--space-md)] rounded-3xl p-[var(--space-lg)] sm:flex-row sm:items-center sm:justify-between sm:p-[var(--space-xl)]" data-reveal>
+			<div className="flex items-start gap-[var(--space-md)]">
 				<span className="glass-chip mt-1 flex size-11 shrink-0 items-center justify-center rounded-full text-accent" aria-hidden="true">
 					<i className="fas fa-flask" />
 				</span>
@@ -41,7 +41,7 @@ export function ProjectsSection() {
 			<SectionHeading eyebrow="Projects" title="A few things I’ve built." />
 			<InProgressProject />
 			<details className="glass-panel group overflow-hidden rounded-3xl">
-				<summary className="flex cursor-pointer list-none items-center justify-between gap-5 p-lg sm:p-xl [&::-webkit-details-marker]:hidden">
+				<summary className="flex cursor-pointer list-none items-center justify-between gap-5 p-[var(--space-lg)] sm:p-[var(--space-xl)] [&::-webkit-details-marker]:hidden">
 					<span>
 						<span className="block text-xs font-bold uppercase tracking-[0.18em] text-accent">Historical archive</span>
 						<span className="mt-2 block font-display text-2xl text-ink">Earlier projects</span>

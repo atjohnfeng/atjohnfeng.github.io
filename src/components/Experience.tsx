@@ -30,7 +30,7 @@ function RoleDetails({ role, highlightsClassName }: { role: ExperienceRole; high
 	return (
 		<>
 			{role.highlights && (
-				<ul className={`${highlightsClassName} max-w-4xl list-disc space-y-sm pl-5 leading-7 text-muted marker:text-accent`}>
+				<ul className={`${highlightsClassName} max-w-4xl list-disc space-y-[var(--space-sm)] pl-5 leading-7 text-muted marker:text-accent`}>
 					{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
 				</ul>
 			)}
@@ -44,9 +44,9 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
 	const singleRole = hasSingleRole ? entry.roles[0] : undefined;
 
 	return (
-		<article className="glass-panel experience-card rounded-3xl p-lg sm:p-xl" data-reveal>
-			<div className="flex flex-col gap-md sm:flex-row sm:items-center sm:justify-between">
-				<div className="flex items-center gap-md">
+		<article className="glass-panel experience-card rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)]" data-reveal>
+			<div className="flex flex-col gap-[var(--space-md)] sm:flex-row sm:items-center sm:justify-between">
+				<div className="flex items-center gap-[var(--space-md)]">
 					<span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">
 						<svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
 							<CompanyIcon icon={entry.icon} />
@@ -61,11 +61,11 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
 			</div>
 			{entry.roles.map((role, index) => (
 				<div
-					className={hasSingleRole ? "mt-lg" : index === 0 ? "mt-lg" : "mt-lg border-t border-line pt-5"}
+					className={hasSingleRole ? "mt-[var(--space-lg)]" : index === 0 ? "mt-[var(--space-lg)]" : "mt-[var(--space-lg)] border-t border-line pt-5"}
 					key={role.title}
 				>
 					{!hasSingleRole && (
-						<div className="flex flex-col gap-sm sm:flex-row sm:items-start sm:justify-between">
+						<div className="flex flex-col gap-[var(--space-sm)] sm:flex-row sm:items-start sm:justify-between">
 							<h4 className="font-semibold text-muted">{role.title}</h4>
 							<DateLabel dates={role.dates} />
 						</div>
@@ -81,7 +81,7 @@ export function ExperienceSection() {
 	return (
 		<section id="experience" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 			<SectionHeading eyebrow="Experience" title="Work built around real-world impact." />
-			<div className="experience-flow grid gap-lg" data-reveal-group>
+			<div className="experience-flow grid gap-[var(--space-lg)]" data-reveal-group>
 				{experience.map((entry) => <ExperienceCard entry={entry} key={entry.company} />)}
 			</div>
 		</section>

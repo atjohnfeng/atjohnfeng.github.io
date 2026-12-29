@@ -12,19 +12,21 @@
 	--color-action: #2857bd;
 	--color-action-hover: #214ba5;
 	--font-display: Georgia, "Times New Roman", serif;
-	--spacing-sm: 0.5rem;
-	--spacing-md: 1rem;
-	--spacing-lg: 1.5rem;
-	--spacing-xl: 2rem;
 }
 
 :root {
 	color-scheme: light;
+	--space-sm: 0.5rem;
+	--space-md: 1rem;
+	--space-lg: 1.5rem;
+	--space-xl: 2rem;
 	--glass-background: color-mix(in srgb, var(--color-surface) 38%, transparent);
 	--glass-chip-background: color-mix(in srgb, var(--color-surface) 22%, transparent);
 	--glass-nav-background: color-mix(in srgb, var(--color-surface) 86%, transparent);
-	--glass-border: rgb(255 255 255 / 0.62);
+	--glass-border: rgb(255 255 255 / 0.72);
 	--glass-highlight: rgb(255 255 255 / 0.82);
+	--glass-edge-highlight: rgb(255 255 255 / 0.88);
+	--glass-edge-shadow: rgb(49 72 106 / 0.12);
 	--glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.1) 18%, transparent 52%, rgb(255 255 255 / 0.04));
 	--glass-nav-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.2) 28%, transparent 68%);
 	--glass-shadow: 0 12px 36px rgb(29 44 70 / 0.1);
@@ -32,11 +34,11 @@
 	--glass-blur: 30px;
 	--glass-saturation: 180%;
 	--app-backdrop:
-		radial-gradient(ellipse at 12% 8%, rgb(49 95 168 / 0.28), transparent 36%),
-		radial-gradient(ellipse at 88% 30%, rgb(151 125 219 / 0.2), transparent 34%),
-		radial-gradient(ellipse at 38% 74%, rgb(90 176 199 / 0.18), transparent 38%),
-		radial-gradient(ellipse at 88% 92%, rgb(231 156 128 / 0.14), transparent 34%),
-		linear-gradient(180deg, var(--color-paper), color-mix(in srgb, var(--color-paper) 86%, var(--color-accent)));
+		radial-gradient(ellipse at 12% 8%, rgb(49 95 168 / 0.42), transparent 36%),
+		radial-gradient(ellipse at 88% 30%, rgb(151 125 219 / 0.34), transparent 34%),
+		radial-gradient(ellipse at 38% 74%, rgb(60 178 202 / 0.3), transparent 38%),
+		radial-gradient(ellipse at 88% 92%, rgb(231 156 128 / 0.22), transparent 34%),
+		linear-gradient(180deg, var(--color-paper), color-mix(in srgb, var(--color-paper) 80%, var(--color-accent)));
 }
 
 :root[data-theme="dark"] {
@@ -50,18 +52,20 @@
 	--glass-background: color-mix(in srgb, var(--color-surface) 48%, transparent);
 	--glass-chip-background: color-mix(in srgb, var(--color-surface) 30%, transparent);
 	--glass-nav-background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-	--glass-border: rgb(255 255 255 / 0.16);
+	--glass-border: rgb(255 255 255 / 0.22);
 	--glass-highlight: rgb(255 255 255 / 0.18);
+	--glass-edge-highlight: rgb(255 255 255 / 0.3);
+	--glass-edge-shadow: rgb(0 0 0 / 0.28);
 	--glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 18%, transparent 52%, rgb(255 255 255 / 0.02));
 	--glass-nav-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.07) 28%, transparent 68%);
 	--glass-shadow: 0 14px 40px rgb(0 0 0 / 0.28);
 	--glass-shadow-hover: 0 22px 52px rgb(0 0 0 / 0.42);
 	--app-backdrop:
-		radial-gradient(ellipse at 12% 8%, rgb(49 95 168 / 0.34), transparent 38%),
-		radial-gradient(ellipse at 88% 30%, rgb(117 91 188 / 0.24), transparent 36%),
-		radial-gradient(ellipse at 38% 74%, rgb(50 130 157 / 0.2), transparent 40%),
-		radial-gradient(ellipse at 88% 92%, rgb(160 94 82 / 0.14), transparent 36%),
-		linear-gradient(180deg, var(--color-paper), color-mix(in srgb, var(--color-paper) 88%, #162b49));
+		radial-gradient(ellipse at 12% 8%, rgb(49 95 168 / 0.5), transparent 38%),
+		radial-gradient(ellipse at 88% 30%, rgb(133 99 208 / 0.4), transparent 36%),
+		radial-gradient(ellipse at 38% 74%, rgb(42 153 181 / 0.34), transparent 40%),
+		radial-gradient(ellipse at 88% 92%, rgb(188 111 126 / 0.22), transparent 36%),
+		linear-gradient(180deg, var(--color-paper), color-mix(in srgb, var(--color-paper) 84%, #162b49));
 }
 
 body {
@@ -72,7 +76,11 @@ body {
 .glass-panel {
 	border: 1px solid var(--glass-border);
 	background: var(--glass-sheen), var(--glass-background);
-	box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+	box-shadow:
+		var(--glass-shadow),
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 1px 0 0 var(--glass-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
 	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
@@ -85,12 +93,18 @@ body {
 .glass-chip {
 	border: 1px solid var(--glass-border);
 	background: var(--glass-sheen), var(--glass-chip-background);
+	box-shadow:
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
 	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
 
 .glass-inset {
 	background: var(--glass-sheen), var(--glass-chip-background);
+	box-shadow:
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
 	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
