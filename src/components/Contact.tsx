@@ -2,7 +2,7 @@ import { GlassButton } from "./GlassButton"
 
 export function ContactSection() {
 	return (
-		<section id="contact" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
+		<section id="contact" className="scroll-mt-44 py-12 sm:scroll-mt-20 sm:py-16" data-reveal>
 			<div className="glass glass-standard glass-edge glass-panel rounded-3xl p-7 text-ink sm:flex sm:items-center sm:justify-between sm:gap-[var(--space-xl)] sm:p-10">
 				<div>
 					<h2 className="font-display text-3xl">Contact</h2>

@@ -117,7 +117,7 @@ export function ExperienceSection() {
 	}
 
 	return (
-		<section id="experience" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
+		<section id="experience" className="scroll-mt-44 py-12 sm:scroll-mt-20 sm:py-16" data-reveal>
 			<SectionHeading title="Experience" />
 			<div className="experience-flow grid gap-[var(--space-lg)]" data-reveal-group style={timelineStyle}>
 				{experience.map((entry, index) => (
