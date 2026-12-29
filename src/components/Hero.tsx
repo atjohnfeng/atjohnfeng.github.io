@@ -1,5 +1,5 @@
-import { GlassButton } from "./GlassButton";
-import { SocialMediaButton } from "./SocialMediaButton";
+import { GlassButton } from "./GlassButton"
+import { SocialMediaButton } from "./SocialMediaButton"
 
 export function Hero() {
 	return (
@@ -41,5 +41,5 @@ export function Hero() {
 				/>
 			</figure>
 		</section>
-	);
+	)
 }

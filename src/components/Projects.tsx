@@ -1,5 +1,5 @@
-import { projects, type Project } from "../data/portfolio";
-import { SectionHeading } from "./SectionHeading";
+import { projects, type Project } from "../data/portfolio"
+import { SectionHeading } from "./SectionHeading"
 
 export function ProjectCard({ project }: { project: Project }) {
 	return (
@@ -14,7 +14,7 @@ export function ProjectCard({ project }: { project: Project }) {
 				</a>
 			</div>
 		</article>
-	);
+	)
 }
 
 function InProgressProject() {
@@ -32,7 +32,7 @@ function InProgressProject() {
 			</div>
 			<span className="glass glass-subtle glass-chip w-fit rounded-full px-3 py-1 text-xs font-semibold text-muted">Coming soon</span>
 		</article>
-	);
+	)
 }
 
 export function ProjectsSection() {
@@ -56,5 +56,5 @@ export function ProjectsSection() {
 				</div>
 			</details>
 		</section>
-	);
+	)
 }

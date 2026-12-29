@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import { useTheme } from "../hooks/useTheme";
-import { GlassButton } from "./GlassButton";
+import { useEffect, useState } from "react"
+import { useTheme } from "../hooks/useTheme"
+import { GlassButton } from "./GlassButton"
 
 const navigationItems = [
 	{ id: "experience", label: "Experience" },
 	{ id: "projects", label: "Projects" },
 	{ id: "skills", label: "Skills" },
 	{ id: "contact", label: "Contact" },
-] as const;
+] as const
 
 function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
 	return theme === "light"
@@ -21,40 +21,40 @@ function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
 			<svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
 				<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
 			</svg>
-		);
+		)
 }
 
 export function Header() {
-	const { theme, toggleTheme } = useTheme();
-	const nextTheme = theme === "light" ? "dark" : "light";
-	const [activeSection, setActiveSection] = useState<string>("top");
+	const { theme, toggleTheme } = useTheme()
+	const nextTheme = theme === "light" ? "dark" : "light"
+	const [activeSection, setActiveSection] = useState<string>("top")
 
 	useEffect(() => {
 		if (!("IntersectionObserver" in window)) {
-			return;
+			return
 		}
 
 		const sections = ["top", ...navigationItems.map(({ id }) => id)]
 			.map((id) => document.getElementById(id))
-			.filter((section): section is HTMLElement => section !== null);
+			.filter((section): section is HTMLElement => section !== null)
 		const observer = new IntersectionObserver((entries) => {
 			const visibleSections = entries
 				.filter((entry) => entry.isIntersecting)
 				.sort((first, second) =>
-					Math.abs(first.boundingClientRect.top) - Math.abs(second.boundingClientRect.top));
-			const currentSection = visibleSections[0]?.target.id;
+					Math.abs(first.boundingClientRect.top) - Math.abs(second.boundingClientRect.top))
+			const currentSection = visibleSections[0]?.target.id
 
 			if (currentSection) {
-				setActiveSection(currentSection);
+				setActiveSection(currentSection)
 			}
 		}, {
 			rootMargin: "-20% 0px -65% 0px",
 			threshold: 0,
-		});
+		})
 
-		sections.forEach((section) => observer.observe(section));
-		return () => observer.disconnect();
-	}, []);
+		sections.forEach((section) => observer.observe(section))
+		return () => observer.disconnect()
+	}, [])
 
 	return (
 		<>
@@ -68,7 +68,7 @@ export function Header() {
 					</a>
 					<nav aria-label="Main navigation" className="nav-links col-span-2 row-start-2 flex min-w-0 items-center gap-0 overflow-x-auto border-t border-line/70 pt-2 text-sm font-medium sm:col-span-1 sm:row-auto sm:gap-1 sm:justify-center sm:overflow-visible sm:border-0 sm:pt-0 sm:text-base">
 						{navigationItems.map(({ id, label }) => {
-							const isActive = activeSection === id;
+							const isActive = activeSection === id
 							return (
 								<a
 									className={`shrink-0 rounded-full px-1 py-2.5 transition-colors duration-200 hover:bg-surface hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3.5 ${isActive ? "bg-accent/10 text-accent" : "text-muted"}`}
@@ -79,7 +79,7 @@ export function Header() {
 								>
 									{label}
 								</a>
-							);
+							)
 						})}
 					</nav>
 					<GlassButton
@@ -94,5 +94,5 @@ export function Header() {
 				</div>
 			</header>
 		</>
-	);
+	)
 }

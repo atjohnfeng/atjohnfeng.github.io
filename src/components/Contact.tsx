@@ -1,4 +1,4 @@
-import { GlassButton } from "./GlassButton";
+import { GlassButton } from "./GlassButton"
 
 export function ContactSection() {
 	return (
@@ -13,5 +13,5 @@ export function ContactSection() {
 				</GlassButton>
 			</div>
 		</section>
-	);
+	)
 }

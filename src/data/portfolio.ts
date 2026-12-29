@@ -1,23 +1,23 @@
 export interface DateRange {
-	start: string;
-	startDate: string;
-	end?: string;
-	endDate?: string;
+	start: string
+	startDate: string
+	end?: string
+	endDate?: string
 }
 
 export interface ExperienceRole {
-	title: string;
-	dates: DateRange;
-	highlights?: string[];
-	description?: string;
+	title: string
+	dates: DateRange
+	highlights?: string[]
+	description?: string
 }
 
-export type ExperienceIcon = "database" | "network" | "scales" | "census";
+export type ExperienceIcon = "database" | "network" | "scales" | "census"
 
 export interface ExperienceEntry {
-	company: string;
-	icon: ExperienceIcon;
-	roles: ExperienceRole[];
+	company: string
+	icon: ExperienceIcon
+	roles: ExperienceRole[]
 }
 
 export const experience: ExperienceEntry[] = [
@@ -86,15 +86,15 @@ export const experience: ExperienceEntry[] = [
 			],
 		}],
 	},
-];
+]
 
 export interface Project {
-	name: string;
-	image: string;
-	imageAlt: string;
-	description: string;
-	technologies: string;
-	sourceUrl: string;
+	name: string
+	image: string
+	imageAlt: string
+	description: string
+	technologies: string
+	sourceUrl: string
 }
 
 export const projects: Project[] = [
@@ -130,16 +130,16 @@ export const projects: Project[] = [
 		technologies: "JavaScript · Canvas API · Webpack / Babel · HTML / CSS",
 		sourceUrl: "https://github.com/atjohnfeng/Array-match",
 	},
-];
+]
 
 export interface Skill {
-	name: string;
-	iconClass: string;
+	name: string
+	iconClass: string
 }
 
 export interface SkillCategory {
-	name: string;
-	skills: Skill[];
+	name: string
+	skills: Skill[]
 }
 
 export const skillCategories: SkillCategory[] = [
@@ -200,4 +200,4 @@ export const skillCategories: SkillCategory[] = [
 			{ name: "Datadog", iconClass: "devicon-datadog-plain colored text-lg" },
 		],
 	},
-];
+]

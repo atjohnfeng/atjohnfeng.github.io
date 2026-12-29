@@ -6,5 +6,5 @@ export function Footer() {
 				<a className="font-medium transition hover:text-accent" href="#top">Back to top ↑</a>
 			</div>
 		</footer>
-	);
+	)
 }

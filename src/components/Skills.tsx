@@ -1,5 +1,5 @@
-import { skillCategories, type Skill, type SkillCategory } from "../data/portfolio";
-import { SectionHeading } from "./SectionHeading";
+import { skillCategories, type Skill, type SkillCategory } from "../data/portfolio"
+import { SectionHeading } from "./SectionHeading"
 
 function SkillItem({ skill }: { skill: Skill }) {
 	return (
@@ -7,7 +7,7 @@ function SkillItem({ skill }: { skill: Skill }) {
 			<i className={skill.iconClass} aria-hidden="true" />
 			{skill.name}
 		</li>
-	);
+	)
 }
 
 function SkillCategoryCard({ category }: { category: SkillCategory }) {
@@ -18,7 +18,7 @@ function SkillCategoryCard({ category }: { category: SkillCategory }) {
 				{category.skills.map((skill) => <SkillItem key={skill.name} skill={skill} />)}
 			</ul>
 		</article>
-	);
+	)
 }
 
 export function SkillsSection() {
@@ -29,5 +29,5 @@ export function SkillsSection() {
 				{skillCategories.map((category) => <SkillCategoryCard key={category.name} category={category} />)}
 			</div>
 		</section>
-	);
+	)
 }

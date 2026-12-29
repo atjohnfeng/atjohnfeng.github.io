@@ -1,14 +1,14 @@
-import { ContactSection } from "./components/Contact";
-import { ExperienceSection } from "./components/Experience";
-import { Footer } from "./components/Footer";
-import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { ProjectsSection } from "./components/Projects";
-import { SkillsSection } from "./components/Skills";
-import { useScrollReveal } from "./hooks/useScrollReveal";
+import { ContactSection } from "./components/Contact"
+import { ExperienceSection } from "./components/Experience"
+import { Footer } from "./components/Footer"
+import { Header } from "./components/Header"
+import { Hero } from "./components/Hero"
+import { ProjectsSection } from "./components/Projects"
+import { SkillsSection } from "./components/Skills"
+import { useScrollReveal } from "./hooks/useScrollReveal"
 
 export function App() {
-	useScrollReveal();
+	useScrollReveal()
 
 	return (
 		<>
@@ -24,5 +24,5 @@ export function App() {
 			</main>
 			<Footer />
 		</>
-	);
+	)
 }

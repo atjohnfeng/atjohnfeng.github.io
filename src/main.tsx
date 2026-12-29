@@ -1,16 +1,16 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "./App";
-import "./tailwind.css";
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { App } from "./App"
+import "./tailwind.css"
 
-const rootElement = document.getElementById("root");
+const rootElement = document.getElementById("root")
 
 if (!rootElement) {
-	throw new Error("Missing React root element.");
+	throw new Error("Missing React root element.")
 }
 
 createRoot(rootElement).render(
 	<StrictMode>
 		<App />
 	</StrictMode>,
-);
+)
