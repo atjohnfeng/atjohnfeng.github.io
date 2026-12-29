@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { useTheme } from "../hooks/useTheme"
+import { useIntersectionObserver } from "../hooks/useIntersectionObserver"
 import { GlassButton } from "./GlassButton"
 
 const navigationItems = [
@@ -29,32 +30,22 @@ export function Header() {
 	const nextTheme = theme === "light" ? "dark" : "light"
 	const [activeSection, setActiveSection] = useState<string>("top")
 
-	useEffect(() => {
-		if (!("IntersectionObserver" in window)) {
-			return
+	const handleSectionIntersection = useCallback<IntersectionObserverCallback>((entries) => {
+		const currentSection = entries
+			.filter((entry) => entry.isIntersecting)
+			.sort((first, second) =>
+				Math.abs(first.boundingClientRect.top) - Math.abs(second.boundingClientRect.top))
+			[0]?.target.id
+
+		if (currentSection) {
+			setActiveSection(currentSection)
 		}
-
-		const sections = ["top", ...navigationItems.map(({ id }) => id)]
-			.map((id) => document.getElementById(id))
-			.filter((section): section is HTMLElement => section !== null)
-		const observer = new IntersectionObserver((entries) => {
-			const visibleSections = entries
-				.filter((entry) => entry.isIntersecting)
-				.sort((first, second) =>
-					Math.abs(first.boundingClientRect.top) - Math.abs(second.boundingClientRect.top))
-			const currentSection = visibleSections[0]?.target.id
-
-			if (currentSection) {
-				setActiveSection(currentSection)
-			}
-		}, {
-			rootMargin: "-20% 0px -65% 0px",
-			threshold: 0,
-		})
-
-		sections.forEach((section) => observer.observe(section))
-		return () => observer.disconnect()
 	}, [])
+
+	useIntersectionObserver("main section[id]", handleSectionIntersection, {
+		rootMargin: "-20% 0px -65% 0px",
+		threshold: 0,
+	})
 
 	return (
 		<>
@@ -62,7 +53,7 @@ export function Header() {
 				Skip to content
 			</a>
 			<header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
-				<div className="glass glass-strong glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-[var(--space-sm)] rounded-2xl px-[var(--space-md)] py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-[var(--space-lg)] sm:rounded-full sm:px-5">
+				<div className="glass glass-strong glass-edge glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-[var(--space-sm)] rounded-2xl px-[var(--space-md)] py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-[var(--space-lg)] sm:rounded-full sm:px-5">
 					<a className="font-display text-lg font-semibold tracking-tight text-ink transition-colors hover:text-accent sm:text-xl" href="#top" onClick={() => setActiveSection("top")}>
 						John Feng
 					</a>

@@ -1,4 +1,6 @@
+import { useCallback, useState, type CSSProperties } from "react"
 import { experience, type DateRange, type ExperienceEntry, type ExperienceIcon, type ExperienceRole } from "../data/portfolio"
+import { useIntersectionObserver } from "../hooks/useIntersectionObserver"
 import { SectionHeading } from "./SectionHeading"
 
 function CompanyIcon({ icon }: { icon: ExperienceIcon }) {
@@ -16,7 +18,7 @@ function CompanyIcon({ icon }: { icon: ExperienceIcon }) {
 
 function DateLabel({ dates }: { dates: DateRange }) {
 	return (
-		<p className="glass glass-subtle glass-chip w-fit rounded-full px-3 py-1.5 text-xs font-semibold text-muted">
+		<p className="glass glass-subtle glass-edge glass-chip w-fit rounded-full px-3 py-1.5 text-xs font-semibold text-muted">
 			<time dateTime={dates.startDate}>{dates.start}</time>
 			{" – "}
 			{dates.end && dates.endDate
@@ -39,12 +41,22 @@ function RoleDetails({ role, highlightsClassName }: { role: ExperienceRole, high
 	)
 }
 
-export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
+interface ExperienceCardProps {
+	entry: ExperienceEntry
+	index: number
+	isActive: boolean
+}
+
+export function ExperienceCard({ entry, index, isActive }: ExperienceCardProps) {
 	const hasSingleRole = entry.roles.length === 1
 	const singleRole = hasSingleRole ? entry.roles[0] : undefined
 
 	return (
-		<article className="glass glass-standard glass-panel experience-card rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)]" data-reveal>
+		<article
+			className={`glass glass-standard glass-edge glass-panel experience-card rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)]${isActive ? " is-active" : ""}`}
+			data-reveal
+			data-timeline-index={index}
+		>
 			<div className="flex flex-col gap-[var(--space-md)] sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex items-center gap-[var(--space-md)]">
 					<span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">
@@ -78,11 +90,39 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
 }
 
 export function ExperienceSection() {
+	const [activeIndex, setActiveIndex] = useState(0)
+	const handleTimelineIntersection = useCallback<IntersectionObserverCallback>((entries) => {
+		const viewportCenter = window.innerHeight / 2
+		const activeEntry = entries
+			.filter((entry) => entry.isIntersecting)
+			.sort((first, second) => {
+				const firstCenter = first.boundingClientRect.top + first.boundingClientRect.height / 2
+				const secondCenter = second.boundingClientRect.top + second.boundingClientRect.height / 2
+				return Math.abs(firstCenter - viewportCenter) - Math.abs(secondCenter - viewportCenter)
+			})[0]
+		const nextIndex = Number(activeEntry?.target.getAttribute("data-timeline-index"))
+
+		if (Number.isInteger(nextIndex)) {
+			setActiveIndex(nextIndex)
+		}
+	}, [])
+
+	useIntersectionObserver("[data-timeline-index]", handleTimelineIntersection, {
+		rootMargin: "-45% 0px -45% 0px",
+		threshold: 0,
+	})
+
+	const timelineStyle: CSSProperties & { "--timeline-progress": number } = {
+		"--timeline-progress": experience.length > 1 ? activeIndex / (experience.length - 1) : 1,
+	}
+
 	return (
 		<section id="experience" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
 			<SectionHeading title="Experience" />
-			<div className="experience-flow grid gap-[var(--space-lg)]" data-reveal-group>
-				{experience.map((entry) => <ExperienceCard entry={entry} key={entry.company} />)}
+			<div className="experience-flow grid gap-[var(--space-lg)]" data-reveal-group style={timelineStyle}>
+				{experience.map((entry, index) => (
+					<ExperienceCard entry={entry} index={index} isActive={index === activeIndex} key={entry.company} />
+				))}
 			</div>
 		</section>
 	)

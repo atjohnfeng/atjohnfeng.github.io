@@ -8,7 +8,7 @@ export function Hero() {
 			className="grid scroll-mt-44 items-center gap-10 py-16 sm:scroll-mt-20 sm:py-20 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:py-28"
 			data-reveal
 		>
-			<div className="glass glass-standard glass-panel max-w-3xl rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)] lg:p-10">
+			<div className="glass glass-standard glass-edge glass-panel max-w-3xl rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)] lg:p-10">
 				<p className="mb-5 text-sm font-semibold text-accent">Senior Full-Stack Software Engineer</p>
 				<h1 className="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
 					Building reliable systems for people and AI.
@@ -30,7 +30,7 @@ export function Hero() {
 					<SocialMediaButton platform="email" href="mailto:atjohnfeng@gmail.com" />
 				</div>
 			</div>
-			<figure className="glass glass-standard glass-panel mx-auto rounded-[2.5rem] p-[var(--space-sm)] md:mx-0">
+			<figure className="glass glass-standard glass-edge glass-panel mx-auto rounded-[2.5rem] p-[var(--space-sm)] md:mx-0">
 				<img
 					className="size-44 rounded-[2rem] object-cover sm:size-56"
 					src="assets/images/avatar.jpg"

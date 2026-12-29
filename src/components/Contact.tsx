@@ -3,7 +3,7 @@ import { GlassButton } from "./GlassButton"
 export function ContactSection() {
 	return (
 		<section id="contact" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
-			<div className="glass glass-standard glass-panel rounded-3xl p-7 text-ink sm:flex sm:items-center sm:justify-between sm:gap-[var(--space-xl)] sm:p-10">
+			<div className="glass glass-standard glass-edge glass-panel rounded-3xl p-7 text-ink sm:flex sm:items-center sm:justify-between sm:gap-[var(--space-xl)] sm:p-10">
 				<div>
 					<h2 className="font-display text-3xl">Contact</h2>
 					<p className="mt-3 w-full max-w-xl leading-7 text-muted">Have a good problem to solve? I’d love to hear what you’re building.</p>
