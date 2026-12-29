@@ -4,8 +4,8 @@ import { SectionHeading } from "./SectionHeading"
 export function ProjectCard({ project }: { project: Project }) {
 	return (
 		<article className="glass glass-standard glass-edge glass-panel overflow-hidden rounded-2xl" data-reveal>
-			<img className="aspect-[16/10] w-full object-cover" src={project.image} alt={project.imageAlt} loading="lazy" />
-			<div className="p-5">
+			<img className="aspect-[16/10] w-full object-cover" src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+			<div className="p-[var(--space-md)]">
 				<h3 className="font-display text-xl">{project.name}</h3>
 				<p className="mt-3 text-sm leading-6 text-muted">{project.description}</p>
 				<p className="mt-4 text-xs leading-5 text-muted">{project.technologies}</p>
@@ -51,7 +51,7 @@ export function ProjectsSection() {
 						<span className="transition-transform group-open:rotate-45">+</span>
 					</span>
 				</summary>
-				<div className="glass glass-subtle glass-edge glass-inset grid gap-5 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-3" data-reveal-group>
+				<div className="glass glass-subtle glass-edge glass-inset grid gap-[var(--space-md)] p-[var(--space-md)] sm:grid-cols-2 sm:p-[var(--space-xl)] lg:grid-cols-3" data-reveal-group>
 					{projects.map((project) => <ProjectCard key={project.name} project={project} />)}
 				</div>
 			</details>

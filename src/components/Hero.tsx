@@ -31,14 +31,18 @@ export function Hero() {
 				</div>
 			</div>
 			<figure className="glass glass-standard glass-edge glass-panel mx-auto rounded-[2.5rem] p-[var(--space-sm)] md:mx-0">
-				<img
-					className="size-44 rounded-[2rem] object-cover sm:size-56"
-					src="assets/images/avatar.jpg"
-					alt="John Feng"
-					width={224}
-					height={224}
-					fetchPriority="high"
-				/>
+				<picture>
+					<source srcSet="assets/images/avatar.webp" type="image/webp" />
+					<img
+						className="size-44 rounded-[2rem] object-cover sm:size-56"
+						src="assets/images/avatar.jpg"
+						alt="John Feng"
+						width={224}
+						height={224}
+						fetchPriority="high"
+						decoding="async"
+					/>
+				</picture>
 			</figure>
 		</section>
 	)

@@ -5,7 +5,7 @@ export function useScrollReveal() {
 	const handleReveal = useCallback<IntersectionObserverCallback>((entries, observer) => {
 		entries.forEach((entry) => {
 			if (entry.isIntersecting) {
-				entry.target.classList.add("is-visible")
+				entry.target.setAttribute("data-revealed", "")
 				observer.unobserve(entry.target)
 			}
 		})

@@ -87,6 +87,16 @@ body {
 	background-attachment: fixed;
 }
 
+@media (max-width: 39.999rem) {
+	:root {
+		--glass-blur: 16px;
+	}
+
+	body {
+		background-attachment: scroll;
+	}
+}
+
 .glass {
 	--glass-fill-opacity: var(--glass-opacity-standard);
 	background: var(--glass-sheen), color-mix(in srgb, var(--color-surface) var(--glass-fill-opacity), transparent);
@@ -351,7 +361,7 @@ body {
 		transform 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
-.motion-ready [data-reveal].is-visible {
+.motion-ready [data-reveal][data-revealed] {
 	opacity: 1;
 	transform: translateY(0);
 }

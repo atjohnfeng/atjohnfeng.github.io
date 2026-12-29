@@ -108,7 +108,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: "Readiscover",
-		image: "assets/images/readiscover.gif",
+		image: "assets/images/readiscover.webp",
 		imageAlt: "Readiscover app preview",
 		description: "A Goodreads-inspired social platform for logging, reviewing, and discovering books, with shelves for books you’ve read, are reading, or want to read.",
 		technologies: "Ruby on Rails · React · Redux · PostgreSQL · JavaScript · AJAX / JBuilder · HTML / SCSS",
@@ -116,7 +116,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: "TagAlongs",
-		image: "assets/images/tagalongs.gif",
+		image: "assets/images/tagalongs.webp",
 		imageAlt: "TagAlongs app preview",
 		description: "A companionship request app for people looking for safety and fellowship, from a walk to the grocery store to company along the way.",
 		technologies: "MongoDB · Express · React · Node · Google Maps API · HTML / SCSS",
@@ -124,7 +124,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: "Array Match",
-		image: "assets/images/arraymatch.gif",
+		image: "assets/images/arraymatch.webp",
 		imageAlt: "Array Match game preview",
 		description: "An educational puzzle game where players manipulate a two-dimensional board by combining number cards with JavaScript array methods.",
 		technologies: "JavaScript · Canvas API · Webpack / Babel · HTML / CSS",

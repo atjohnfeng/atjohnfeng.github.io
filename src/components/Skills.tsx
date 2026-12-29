@@ -12,9 +12,9 @@ function SkillItem({ skill }: { skill: Skill }) {
 
 function SkillCategoryCard({ category }: { category: SkillCategory }) {
 	return (
-		<article className="glass glass-standard glass-edge glass-panel rounded-3xl p-[var(--space-lg)] sm:p-7" data-reveal>
+		<article className="glass glass-standard glass-edge glass-panel rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)]" data-reveal>
 			<h3 className="font-display text-xl">{category.name}</h3>
-			<ul className="skills-list mt-5 grid grid-cols-2 gap-x-3 gap-y-3 text-sm text-muted [&>li]:grid [&>li]:grid-cols-[1.25rem_1fr] [&>li]:items-center [&>li]:gap-2">
+			<ul className="skills-list mt-[var(--space-md)] grid grid-cols-2 gap-[var(--space-sm)] text-sm text-muted [&>li]:grid [&>li]:grid-cols-[1.25rem_1fr] [&>li]:items-center [&>li]:gap-2">
 				{category.skills.map((skill) => <SkillItem key={skill.name} skill={skill} />)}
 			</ul>
 		</article>
