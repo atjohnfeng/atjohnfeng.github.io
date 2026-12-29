@@ -147,6 +147,7 @@ export const skillCategories: SkillCategory[] = [
 		name: "Languages",
 		skills: [
 			{ name: "Python", iconClass: "devicon-python-plain colored text-lg" },
+			{ name: "Java", iconClass: "devicon-java-plain colored text-lg" },
 			{ name: "TypeScript", iconClass: "devicon-typescript-plain colored text-lg" },
 			{ name: "JavaScript", iconClass: "devicon-javascript-plain colored text-lg" },
 			{ name: "SQL", iconClass: "fas fa-database text-accent" },
