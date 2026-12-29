@@ -30,7 +30,7 @@ function RoleDetails({ role, highlightsClassName }: { role: ExperienceRole; high
 	return (
 		<>
 			{role.highlights && (
-				<ul className={`${highlightsClassName} max-w-4xl list-disc space-y-[var(--space-sm)] pl-5 leading-7 text-muted marker:text-accent`}>
+				<ul className={`${highlightsClassName} experience-highlights max-w-4xl list-none space-y-[var(--space-sm)] leading-7 text-muted`}>
 					{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
 				</ul>
 			)}
@@ -80,7 +80,7 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
 export function ExperienceSection() {
 	return (
 		<section id="experience" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
-			<SectionHeading eyebrow="Experience" title="Work built around real-world impact." />
+			<SectionHeading title="Experience" />
 			<div className="experience-flow grid gap-[var(--space-lg)]" data-reveal-group>
 				{experience.map((entry) => <ExperienceCard entry={entry} key={entry.company} />)}
 			</div>

@@ -109,6 +109,30 @@ body {
 	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
 
+.glass-button {
+	border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--glass-border));
+	background: var(--glass-sheen), var(--glass-chip-background);
+	box-shadow:
+		var(--glass-shadow),
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+}
+
+.glass-button:hover {
+	border-color: color-mix(in srgb, var(--color-accent) 55%, var(--glass-border));
+	box-shadow:
+		var(--glass-shadow-hover),
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
+	transform: translateY(-1px);
+}
+
+.glass-button:active {
+	transform: translateY(0);
+}
+
 .nav-links {
 	scrollbar-width: none;
 }
@@ -124,6 +148,28 @@ body {
 	place-items: center;
 	font-size: 1rem;
 	line-height: 1;
+}
+
+.experience-highlights li {
+	position: relative;
+	padding-left: 1.35rem;
+}
+
+.experience-highlights li::before {
+	position: absolute;
+	top: 0.7rem;
+	left: 0.15rem;
+	width: 0.55rem;
+	height: 0.55rem;
+	border: 1px solid color-mix(in srgb, var(--color-accent) 70%, var(--glass-border));
+	border-radius: 50%;
+	background: var(--glass-sheen), color-mix(in srgb, var(--glass-chip-background) 85%, var(--color-surface));
+	box-shadow:
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+	content: "";
 }
 
 .experience-flow {
@@ -164,8 +210,14 @@ body {
 	height: 0.875rem;
 	border: 2px solid var(--color-accent);
 	border-radius: 50%;
-	background: var(--color-paper);
-	box-shadow: 0 0 0 5px var(--color-paper);
+	background: var(--glass-sheen), var(--glass-background);
+	box-shadow:
+		0 0 0 5px var(--color-paper),
+		0 2px 8px var(--glass-edge-shadow),
+		inset 0 1px 0 var(--glass-edge-highlight),
+		inset 0 -1px 0 var(--glass-edge-shadow);
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 	content: "";
 }
 

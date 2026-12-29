@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "../hooks/useTheme";
+import { GlassButton } from "./GlassButton";
 
 const navigationItems = [
 	{ id: "experience", label: "Experience" },
@@ -81,15 +82,15 @@ export function Header() {
 							);
 						})}
 					</nav>
-					<button
-						className="glass-chip col-start-2 row-start-1 inline-flex shrink-0 items-center gap-[var(--space-sm)] rounded-full px-3 py-[var(--space-sm)] text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:col-auto sm:row-auto"
+					<GlassButton
+						className="col-start-2 row-start-1 shrink-0 gap-[var(--space-sm)] px-3 py-[var(--space-sm)] text-sm font-medium text-muted sm:col-auto sm:row-auto"
 						type="button"
 						aria-label={`Switch to ${nextTheme} theme`}
 						onClick={toggleTheme}
 					>
 						<ThemeIcon theme={theme} />
 						<span>{nextTheme === "light" ? "Light" : "Dark"}</span>
-					</button>
+					</GlassButton>
 				</div>
 			</header>
 		</>

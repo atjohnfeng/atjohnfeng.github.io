@@ -24,7 +24,7 @@ function SkillCategoryCard({ category }: { category: SkillCategory }) {
 export function SkillsSection() {
 	return (
 		<section id="skills" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
-			<SectionHeading eyebrow="Skills & Technologies" title="Tools I use to solve problems." />
+			<SectionHeading title="Skills" />
 			<div className="grid gap-[var(--space-md)] sm:grid-cols-2" data-reveal-group>
 				{skillCategories.map((category) => <SkillCategoryCard key={category.name} category={category} />)}
 			</div>

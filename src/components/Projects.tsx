@@ -38,7 +38,7 @@ function InProgressProject() {
 export function ProjectsSection() {
 	return (
 		<section id="projects" className="scroll-mt-44 py-16 sm:scroll-mt-20 sm:py-20" data-reveal>
-			<SectionHeading eyebrow="Projects" title="A few things I’ve built." />
+			<SectionHeading title="Projects" />
 			<InProgressProject />
 			<details className="glass-panel group overflow-hidden rounded-3xl">
 				<summary className="flex cursor-pointer list-none items-center justify-between gap-5 p-[var(--space-lg)] sm:p-[var(--space-xl)] [&::-webkit-details-marker]:hidden">
