@@ -16,7 +16,7 @@ function CompanyIcon({ icon }: { icon: ExperienceIcon }) {
 
 function DateLabel({ dates }: { dates: DateRange }) {
 	return (
-		<p className="glass-chip w-fit rounded-full px-3 py-1.5 text-xs font-semibold text-muted">
+		<p className="glass glass-subtle glass-chip w-fit rounded-full px-3 py-1.5 text-xs font-semibold text-muted">
 			<time dateTime={dates.startDate}>{dates.start}</time>
 			{" – "}
 			{dates.end && dates.endDate
@@ -44,7 +44,7 @@ export function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
 	const singleRole = hasSingleRole ? entry.roles[0] : undefined;
 
 	return (
-		<article className="glass-panel experience-card rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)]" data-reveal>
+		<article className="glass glass-standard glass-panel experience-card rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)]" data-reveal>
 			<div className="flex flex-col gap-[var(--space-md)] sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex items-center gap-[var(--space-md)]">
 					<span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent" aria-hidden="true">

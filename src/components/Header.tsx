@@ -62,7 +62,7 @@ export function Header() {
 				Skip to content
 			</a>
 			<header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
-				<div className="glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-[var(--space-sm)] rounded-2xl px-[var(--space-md)] py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-[var(--space-lg)] sm:rounded-full sm:px-5">
+				<div className="glass glass-strong glass-panel glass-nav mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-[var(--space-sm)] rounded-2xl px-[var(--space-md)] py-3 transition-[border-radius,padding] duration-300 sm:grid-cols-[auto_1fr_auto] sm:gap-x-[var(--space-lg)] sm:rounded-full sm:px-5">
 					<a className="font-display text-lg font-semibold tracking-tight text-ink transition-colors hover:text-accent sm:text-xl" href="#top" onClick={() => setActiveSection("top")}>
 						John Feng
 					</a>

@@ -12,6 +12,7 @@
 	--color-action: #2857bd;
 	--color-action-hover: #214ba5;
 	--font-display: Georgia, "Times New Roman", serif;
+	--radius-button: 9999px;
 }
 
 :root {
@@ -20,9 +21,9 @@
 	--space-md: 1rem;
 	--space-lg: 1.5rem;
 	--space-xl: 2rem;
-	--glass-background: color-mix(in srgb, var(--color-surface) 38%, transparent);
-	--glass-chip-background: color-mix(in srgb, var(--color-surface) 22%, transparent);
-	--glass-nav-background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+	--glass-opacity-subtle: 22%;
+	--glass-opacity-standard: 38%;
+	--glass-opacity-strong: 86%;
 	--glass-border: rgb(255 255 255 / 0.72);
 	--glass-highlight: rgb(255 255 255 / 0.82);
 	--glass-edge-highlight: rgb(255 255 255 / 0.88);
@@ -49,9 +50,9 @@
 	--color-muted: #a4b2c7;
 	--color-line: #27374f;
 	--color-accent: #88b4ff;
-	--glass-background: color-mix(in srgb, var(--color-surface) 48%, transparent);
-	--glass-chip-background: color-mix(in srgb, var(--color-surface) 30%, transparent);
-	--glass-nav-background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+	--glass-opacity-subtle: 30%;
+	--glass-opacity-standard: 48%;
+	--glass-opacity-strong: 82%;
 	--glass-border: rgb(255 255 255 / 0.22);
 	--glass-highlight: rgb(255 255 255 / 0.18);
 	--glass-edge-highlight: rgb(255 255 255 / 0.3);
@@ -73,51 +74,57 @@ body {
 	background-attachment: fixed;
 }
 
+.glass {
+	--glass-fill-opacity: var(--glass-opacity-standard);
+	background: var(--glass-sheen), color-mix(in srgb, var(--color-surface) var(--glass-fill-opacity), transparent);
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+}
+
+.glass-subtle {
+	--glass-fill-opacity: var(--glass-opacity-subtle);
+}
+
+.glass-standard {
+	--glass-fill-opacity: var(--glass-opacity-standard);
+}
+
+.glass-strong {
+	--glass-fill-opacity: var(--glass-opacity-strong);
+}
+
 .glass-panel {
 	border: 1px solid var(--glass-border);
-	background: var(--glass-sheen), var(--glass-background);
 	box-shadow:
 		var(--glass-shadow),
 		inset 0 1px 0 var(--glass-edge-highlight),
 		inset 1px 0 0 var(--glass-highlight),
 		inset 0 -1px 0 var(--glass-edge-shadow);
-	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
 
 .glass-nav {
-	--glass-background: var(--glass-nav-background);
 	--glass-sheen: var(--glass-nav-sheen);
 }
 
 .glass-chip {
 	border: 1px solid var(--glass-border);
-	background: var(--glass-sheen), var(--glass-chip-background);
 	box-shadow:
 		inset 0 1px 0 var(--glass-edge-highlight),
 		inset 0 -1px 0 var(--glass-edge-shadow);
-	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
 
 .glass-inset {
-	background: var(--glass-sheen), var(--glass-chip-background);
 	box-shadow:
 		inset 0 1px 0 var(--glass-edge-highlight),
 		inset 0 -1px 0 var(--glass-edge-shadow);
-	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
 
 .glass-button {
 	border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--glass-border));
-	background: var(--glass-sheen), var(--glass-chip-background);
 	box-shadow:
 		var(--glass-shadow),
 		inset 0 1px 0 var(--glass-edge-highlight),
 		inset 0 -1px 0 var(--glass-edge-shadow);
-	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
 
 .glass-button:hover {
@@ -126,11 +133,31 @@ body {
 		var(--glass-shadow-hover),
 		inset 0 1px 0 var(--glass-edge-highlight),
 		inset 0 -1px 0 var(--glass-edge-shadow);
-	transform: translateY(-1px);
 }
 
-.glass-button:active {
-	transform: translateY(0);
+.social-media-button {
+	width: 2.75rem;
+	height: 2.75rem;
+	flex: none;
+	padding: 0;
+	border: 0;
+	color: var(--color-muted);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.social-media-button:hover {
+	color: var(--color-accent);
+}
+
+.social-media-button__icon {
+	display: grid;
+	width: 1.25rem;
+	height: 1.25rem;
+	flex: none;
+	place-items: center;
+	font-size: 1rem;
+	line-height: 1;
 }
 
 .nav-links {
@@ -150,6 +177,24 @@ body {
 	line-height: 1;
 }
 
+.social-media-button__label {
+	display: none;
+	white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+	.social-media-button {
+		width: auto;
+		height: auto;
+		gap: 0.625rem;
+		padding: 0.65rem 1rem;
+	}
+
+	.social-media-button__label {
+		display: inline;
+	}
+}
+
 .experience-highlights li {
 	position: relative;
 	padding-left: 1.35rem;
@@ -163,7 +208,7 @@ body {
 	height: 0.55rem;
 	border: 1px solid color-mix(in srgb, var(--color-accent) 70%, var(--glass-border));
 	border-radius: 50%;
-	background: var(--glass-sheen), color-mix(in srgb, var(--glass-chip-background) 85%, var(--color-surface));
+	background: var(--glass-sheen), color-mix(in srgb, var(--color-surface) var(--glass-opacity-subtle), transparent);
 	box-shadow:
 		inset 0 1px 0 var(--glass-edge-highlight),
 		inset 0 -1px 0 var(--glass-edge-shadow);
