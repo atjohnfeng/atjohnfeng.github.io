@@ -87,6 +87,14 @@ body {
 	background-attachment: fixed;
 }
 
+@utility section-spacing {
+	padding-block: 3rem;
+
+	@media (min-width: 40rem) {
+		padding-block: 4rem;
+	}
+}
+
 @media (max-width: 39.999rem) {
 	:root {
 		--glass-blur: 16px;

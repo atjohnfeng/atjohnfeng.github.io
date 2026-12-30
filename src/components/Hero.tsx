@@ -5,7 +5,7 @@ export function Hero() {
 	return (
 		<section
 			id="top"
-			className="grid scroll-mt-44 items-center gap-10 py-12 sm:scroll-mt-20 sm:py-16 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:py-20"
+			className="grid section-spacing scroll-mt-44 items-center gap-10 sm:scroll-mt-20 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16"
 			data-reveal
 		>
 			<div className="glass glass-standard glass-edge glass-panel max-w-3xl rounded-3xl p-[var(--space-lg)] sm:p-[var(--space-xl)] lg:p-10">

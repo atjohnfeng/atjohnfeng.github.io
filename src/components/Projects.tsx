@@ -37,7 +37,7 @@ function InProgressProject() {
 
 export function ProjectsSection() {
 	return (
-		<section id="projects" className="scroll-mt-44 py-12 sm:scroll-mt-20 sm:py-16" data-reveal>
+		<section id="projects" className="section-spacing scroll-mt-44 sm:scroll-mt-20" data-reveal>
 			<SectionHeading title="Projects" />
 			<InProgressProject />
 			<details className="glass glass-standard glass-edge glass-panel group overflow-hidden rounded-3xl">
